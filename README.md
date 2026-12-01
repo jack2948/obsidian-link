@@ -1,5 +1,15 @@
 # 正文自动互链
 
+为 Obsidian 正文里的 Wiki 链接自动补写反链。比如在《项目计划》里写下 `[[材料清单]]`，保存后，《材料清单》末尾的「关联笔记」会出现 `[[项目计划]]`。
+
+## 下载安装
+
+1. 打开 [1.0.0 测试版](https://github.com/jack2948/obsidian-link/releases/tag/1.0.0)，从 **Assets** 下载 `main.js` 和 `manifest.json`。
+2. 将这两个文件放入目标笔记库的 `.obsidian/plugins/managed-reciprocal-links/`。如果目录不存在，可以手动创建。
+3. 重启 Obsidian，在 **设置 → 第三方插件** 中启用 **正文自动互链**。
+
+建议先在测试笔记库试用。自动同步开启时，删除笔记会改写其他笔记，将失效的手写链接转为普通文字。可以通过命令面板暂停自动互链，也可以撤销最近一次插件写入。撤销只恢复链接修改，已删除的笔记需另行恢复。
+
 当 A 的正文保存了 `[[B]]`，插件在 B 末尾的 `## 关联笔记` 下补一条指向 A 的链接。A 对 B 的别名、标题或块链接会合并为一条反链。移除 A 指向 B 的最后一条链接时，插件清理对应的自动反链。已有手动反链时会保留它并跳过补建。
 
 ## 使用
@@ -22,10 +32,10 @@
 
 在本目录运行 `npm ci` 和 `npm run build`，把 `main.js` 和 `manifest.json` 复制到目标 vault 的 `.obsidian/plugins/managed-reciprocal-links/`，再重新加载 Obsidian。
 
-## 手动安装
-
-需要 Obsidian 1.5.0 或更新版本。从 GitHub Releases 下载 `main.js` 和 `manifest.json`，或按上方步骤自行构建。把两份文件放进笔记库的 `.obsidian/plugins/managed-reciprocal-links/`，重启 Obsidian，然后在 **设置 → 第三方插件** 启用 **正文自动互链**。
-
 ## GitHub 发布
 
 推送源码后，创建版本号与 `manifest.json` 一致的 GitHub Release，例如 `1.0.0`，并分别上传构建生成的 `main.js` 和仓库中的 `manifest.json` 作为附件。
+
+## 许可证
+
+[MIT](LICENSE)
