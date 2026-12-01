@@ -1,0 +1,9 @@
+{
+  "id": "managed-reciprocal-links",
+  "name": "正文自动互链",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "为正文的双链生成反向链接，支持全库预览、批量补建和撤销。",
+  "author": "Jack",
+  "isDesktopOnly": false
+}
